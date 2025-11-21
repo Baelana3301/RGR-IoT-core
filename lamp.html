@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Индикатор поилки</title>
+    <script src="paho-mqtt.min.js"></script>
+    <script>
+        // Проверка загрузки библиотеки
+        if (typeof Paho === 'undefined') {
+            document.write('<script src="https://unpkg.com/paho-mqtt@1.1.0/paho-mqtt.js"><\/script>');
+        }
+    </script>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        .bulb {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            background: #00ff00;
+            box-shadow: 0 0 50px #00ff00;
+            margin: 0 auto 20px;
+            transition: all 0.5s ease;
+            position: relative;
+        }
+        .bulb::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 40px;
+            background: rgba(255,255,255,0.3);
+            border-radius: 50%;
+            filter: blur(10px);
+        }
+        .status {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .details {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+        .connection-status {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .connected {
+            background: #4CAF50;
+        }
+        .disconnected {
+            background: #F44336;
+        }
+    </style>
+</head>
+<body>
+    <div class="connection-status" id="connectionStatus">Отключено</div>
+    
+    <div class="container">
+        <div class="bulb" id="bulb"></div>
+        <div class="status" id="status">Ожидание данных...</div>
+        <div class="details" id="details"></div>
+    </div>
+
+    <script>
+        setTimeout(function() {
+            const bulb = document.getElementById('bulb');
+            const status = document.getElementById('status');
+            const details = document.getElementById('details');
+            const connectionStatus = document.getElementById('connectionStatus');
+
+            console.log("Paho object:", typeof Paho);
+            console.log("Paho.Client:", typeof Paho?.Client);
+            console.log("Paho.Message:", typeof Paho?.Message);
+
+            // НОВАЯ ПРОВЕРКА - Client теперь прямо в Paho
+            if (!window.Paho || typeof Paho.Client === 'undefined') {
+                status.textContent = "Библиотека загружена неправильно";
+                details.textContent = "Client не найден в Paho объекте";
+                console.error("Paho.Client not available");
+                return;
+            }
+
+            const MQTT_BROKER = "192.168.3.4";
+            const MQTT_PORT = 9001;
+
+            try {
+                // ИСПРАВЛЕННАЯ СТРОКА - используем Paho.Client напрямую
+                const client = new Paho.Client(MQTT_BROKER, MQTT_PORT, "lamp_client_" + Math.random().toString(36));
+                console.log("MQTT Client created successfully");
+
+                client.onConnectionLost = (response) => {
+                    console.log("Connection lost:", response);
+                    connectionStatus.textContent = "Отключено";
+                    connectionStatus.className = "connection-status disconnected";
+                    bulb.style.background = "#666";
+                    bulb.style.boxShadow = "0 0 20px #666";
+                    status.textContent = "Потеряно соединение";
+                    details.textContent = response.errorMessage || "Неизвестная ошибка";
+                };
+
+                client.onMessageArrived = (message) => {
+                    console.log("Получено сообщение:", message.destinationName, message.payloadString);
+                    if (message.destinationName === "catfeeder/bulb/color") {
+                        try {
+                            const data = JSON.parse(message.payloadString);
+                            const color = data.color;
+
+                            bulb.style.background = color;
+                            bulb.style.boxShadow = `0 0 50px ${color}`;
+
+                            if (color === "#00ff00") {
+                                status.textContent = "НОРМА";
+                                details.textContent = "Уровень воды в норме";
+                            } else if (color === "#ffff00") {
+                                status.textContent = "ВНИМАНИЕ";
+                                details.textContent = "Уровень воды низкий";
+                            } else if (color === "#ff0000") {
+                                status.textContent = "АВАРИЯ";
+                                details.textContent = data.systemStatus === "power_emergency"
+                                    ? "Проблемы с питанием! У вас шаурма"
+                                    : "Критический уровень воды! Котикам грустно";
+                            }
+                        } catch (e) {
+                            console.error("Ошибка парсинга:", e);
+                            const color = message.payloadString;
+                            bulb.style.background = color;
+                            bulb.style.boxShadow = `0 0 50px ${color}`;
+                            status.textContent = "ДАННЫЕ";
+                            details.textContent = "Получен цвет: " + color;
+                        }
+                    }
+                };
+
+                const connectOptions = {
+                    onSuccess: () => {
+                        console.log("Успешное подключение к MQTT");
+                        connectionStatus.textContent = "Подключено";
+                        connectionStatus.className = "connection-status connected";
+                        status.textContent = "Ожидание данных...";
+                        client.subscribe("catfeeder/bulb/color");
+                        console.log("Подписан на catfeeder/bulb/color");
+                    },
+                    onFailure: (error) => {
+                        console.error("Ошибка подключения:", error);
+                        connectionStatus.textContent = "Ошибка подключения";
+                        connectionStatus.className = "connection-status disconnected";
+                        status.textContent = "Не удалось подключиться";
+                        details.textContent = error.errorMessage + ". Проверьте адрес брокера: " + MQTT_BROKER + ":" + MQTT_PORT;
+                    },
+                    timeout: 3,
+                    keepAliveInterval: 60,
+                    cleanSession: true,
+                    useSSL: false
+                };
+
+                console.log("Пытаемся подключиться к MQTT...");
+                client.connect(connectOptions);
+
+            } catch (error) {
+                console.error("Error creating MQTT client:", error);
+                status.textContent = "Ошибка создания клиента";
+                details.textContent = error.toString();
+            }
+
+        }, 1000);
+    </script>
+</body>
+</html>

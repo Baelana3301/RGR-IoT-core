@@ -1,0 +1,811 @@
+[
+    {
+        "id": "b0f3713effb22feb",
+        "type": "tab",
+        "label": "Умная поилка",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "047f2c02e5add1e2",
+        "type": "ui_base",
+        "theme": {
+            "name": "theme-light",
+            "lightTheme": {
+                "default": "#0094CE",
+                "baseColor": "#0094CE",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": true,
+                "reset": false
+            },
+            "darkTheme": {
+                "default": "#097479",
+                "baseColor": "#097479",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif",
+                "edited": false
+            },
+            "customTheme": {
+                "name": "Untitled Theme 1",
+                "default": "#4B7930",
+                "baseColor": "#4B7930",
+                "baseFont": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+            },
+            "themeState": {
+                "base-color": {
+                    "default": "#0094CE",
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-titlebar-backgroundColor": {
+                    "value": "#0094CE",
+                    "edited": false
+                },
+                "page-backgroundColor": {
+                    "value": "#fafafa",
+                    "edited": false
+                },
+                "page-sidebar-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-textColor": {
+                    "value": "#1bbfff",
+                    "edited": false
+                },
+                "group-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "group-backgroundColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "widget-textColor": {
+                    "value": "#111111",
+                    "edited": false
+                },
+                "widget-backgroundColor": {
+                    "value": "#0094ce",
+                    "edited": false
+                },
+                "widget-borderColor": {
+                    "value": "#ffffff",
+                    "edited": false
+                },
+                "base-font": {
+                    "value": "-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Oxygen-Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif"
+                }
+            },
+            "angularTheme": {
+                "primary": "indigo",
+                "accents": "blue",
+                "warn": "red",
+                "background": "grey",
+                "palette": "light"
+            }
+        },
+        "site": {
+            "name": "Node-RED Dashboard",
+            "hideToolbar": "false",
+            "allowSwipe": "false",
+            "lockMenu": "false",
+            "allowTempTheme": "true",
+            "dateFormat": "DD/MM/YYYY",
+            "sizes": {
+                "sx": 48,
+                "sy": 48,
+                "gx": 6,
+                "gy": 6,
+                "cx": 6,
+                "cy": 6,
+                "px": 0,
+                "py": 0
+            }
+        }
+    },
+    {
+        "id": "water-db",
+        "type": "sqlitedb",
+        "db": "/data/water_feeder.db",
+        "mode": "RWC"
+    },
+    {
+        "id": "websocket-server",
+        "type": "websocket-listener",
+        "path": "/ws",
+        "wholemsg": "false"
+    },
+    {
+        "id": "997d3a625bae3313",
+        "type": "mqtt-broker",
+        "name": "Mosquitto",
+        "broker": "mosquitto",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "main-tab-ui",
+        "type": "ui_tab",
+        "name": "Умная поилка",
+        "icon": "fa-tint",
+        "disabled": false,
+        "hidden": false
+    },
+    {
+        "id": "dashboard-group",
+        "type": "ui_group",
+        "name": "Панель управления",
+        "tab": "main-tab-ui",
+        "order": 1,
+        "disp": true,
+        "width": "12",
+        "collapse": false,
+        "className": ""
+    },
+    {
+        "id": "2d6461a7b4fc6daf",
+        "type": "mqtt in",
+        "z": "b0f3713effb22feb",
+        "name": "Кот пьёт",
+        "topic": "catfeeder/drink",
+        "qos": "1",
+        "datatype": "json",
+        "broker": "997d3a625bae3313",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 140,
+        "y": 160,
+        "wires": [
+            [
+                "ef27ec7b36efe545",
+                "28bd479970769621"
+            ]
+        ]
+    },
+    {
+        "id": "57c37e3a2c03bd95",
+        "type": "mqtt in",
+        "z": "b0f3713effb22feb",
+        "name": "Смена режима",
+        "topic": "catfeeder/mode/set",
+        "qos": "2",
+        "datatype": "auto",
+        "broker": "997d3a625bae3313",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 560,
+        "wires": [
+            [
+                "40b2108162d49721"
+            ]
+        ]
+    },
+    {
+        "id": "04f3c4463b2a2f60",
+        "type": "inject",
+        "z": "b0f3713effb22feb",
+        "name": "Симулятор напряжения",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "voltage",
+        "payload": "{ \"d\": { \"voltage\": 220, \"frequency\": 50 } }",
+        "payloadType": "json",
+        "x": 190,
+        "y": 440,
+        "wires": [
+            [
+                "b09168c41c894ed9"
+            ]
+        ]
+    },
+    {
+        "id": "46a3c530f38ef3f0",
+        "type": "inject",
+        "z": "b0f3713effb22feb",
+        "name": "Симулятор сопротивления",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "resistance",
+        "payload": "{\"value\": 48.4}",
+        "payloadType": "json",
+        "x": 200,
+        "y": 500,
+        "wires": [
+            [
+                "b8323eefce72b9af"
+            ]
+        ]
+    },
+    {
+        "id": "b09168c41c894ed9",
+        "type": "function",
+        "z": "b0f3713effb22feb",
+        "name": "Функция напряжения",
+        "func": "// 1. Извлекаем исходные значения\nconst baseVoltage = msg.payload?.d?.voltage || 220;\nconst baseFrequency = msg.payload?.d?.frequency || 50;\n\n// 2. Генерируем реалистичный шум\n// Напряжение: ±5В\nconst voltageNoise = (Math.random() - 0.5) * 10;\nlet voltage = parseFloat((baseVoltage + voltageNoise).toFixed(1));\n\n// Частота: ±0.5 Гц\nconst frequencyNoise = (Math.random() - 0.5) * 1.0;\nlet frequency = parseFloat((baseFrequency + frequencyNoise).toFixed(2));\n\n// 3. Симуляция аварийных ситуаций (5% вероятность)\nif (Math.random() > 0.95) {\n    // Резкая просадка напряжения\n    voltage = 180 + Math.random() * 20;\n    frequency = 49.0 + Math.random() * 0.5;\n    node.warn(`АВАРИЯ: просадка напряжения до ${voltage.toFixed(1)}В!`);\n}\n\n// 4. Сохраняем значения в контекст\nflow.set('voltage', voltage);\nflow.set('frequency', frequency);\n\n// 5. Обновляем статус узла\nnode.status({\n    fill: voltage < 190 ? \"red\" : \"green\",\n    shape: \"dot\",\n    text: `${voltage}В | ${frequency}Гц`\n});\n\n// 6. НЕ пропускаем сообщение дальше\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 440,
+        "wires": [
+            [
+                "ef27ec7b36efe545"
+            ]
+        ]
+    },
+    {
+        "id": "b8323eefce72b9af",
+        "type": "function",
+        "z": "b0f3713effb22feb",
+        "name": "Функция сопротивления",
+        "func": "// 1. Извлекаем исходное значение сопротивления\nconst baseResistance = msg.payload?.value || 48.4;\n\n// 2. Генерируем БАЗОВОЕ значение со шумом\nlet resistance = parseFloat((baseResistance * (1 + (Math.random() - 0.5) * 0.04)).toFixed(2));\n\n// 3. Симуляция аварий (2% вероятность)\nif (Math.random() > 0.98) {\n    // Случайный выбор: обрыв или КЗ\n    const isBreak = Math.random() > 0.5;\n    resistance = isBreak ? 1000.0 : 0.1;\n    \n    const emergencyType = isBreak ? \"ОБРЫВ ЦЕПИ\" : \"КОРОТКОЕ ЗАМЫКАНИЕ\";\n    const emergencyValue = isBreak ? \"1000.0 Ом\" : \"0.1 Ом\";\n    \n    node.warn(`АВАРИЯ: ${emergencyType}! Сопротивление: ${emergencyValue}`);\n}\n\n// 4. Сохраняем в контекст\nflow.set('resistance', resistance);\n\n// 5. Определяем цвет статуса\nconst isEmergency = resistance > 100 || resistance < 1.0;\nconst statusColor = isEmergency ? \"red\" : \"green\";\nconst statusText = isEmergency ? \"АВАРИЯ\" : `${resistance.toFixed(1)} Ом`;\n\n// 6. Обновляем статус узла\nnode.status({\n    fill: statusColor,\n    shape: \"dot\",\n    text: statusText\n});\n\n// 7. НЕ пропускаем сообщение дальше\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 500,
+        "wires": [
+            [
+                "ef27ec7b36efe545"
+            ]
+        ]
+    },
+    {
+        "id": "ef27ec7b36efe545",
+        "type": "function",
+        "z": "b0f3713effb22feb",
+        "name": "Обновление уровня воды с питанием",
+        "func": "let currentLevel = flow.get(\"waterLevel\") || 400;\nconst maxLevel = 1000;\nconst criticalLevel = 100;\n\n// Получаем данные о питании\nconst voltage = flow.get(\"voltage\") || 220;\nconst resistance = flow.get(\"resistance\") || 48.4;\n\n// Проверяем аварии питания\nconst powerEmergency = voltage < 190 || resistance > 100 || resistance < 1.0;\n\n// ОБНОВЛЕНИЕ: Обрабатываем оба топика для питья\nif ((msg.topic === \"catfeeder/drink\" || msg.topic === \"drinkingBowl/drink\") && !powerEmergency) {\n    const drunkVolume = msg.payload.volume_ml || 0;\n    currentLevel = Math.max(0, currentLevel - drunkVolume);\n    node.warn(`Кот выпил ${drunkVolume} мл. Уровень воды: ${currentLevel.toFixed(1)} мл`);\n    \n    // Автоматически запускаем наполнение если уровень низкий\n    if (currentLevel < 300 && flow.get(\"operationMode\") === \"smart\") {\n        node.warn(`Уровень низкий (${currentLevel} мл), готовим автонаполнение...`);\n    }\n}\n\nif (msg.topic === \"drinkingBowl/fill\" && !powerEmergency) {\n    const fillVolume = msg.payload.volume_ml || 0;\n    currentLevel = Math.min(maxLevel, currentLevel + fillVolume);\n    node.warn(`Поилка наполнена на ${fillVolume} мл. Уровень воды: ${currentLevel.toFixed(1)} мл`);\n}\n\nflow.set(\"waterLevel\", currentLevel);\n\nlet bulbColor = \"#00ff00\";\nlet bulbStatus = \"normal\";\nlet systemStatus = \"normal\";\n\n// Приоритет аварий: питание -> уровень воды\nif (powerEmergency) {\n    bulbColor = \"#ff0000\";\n    bulbStatus = \"power_failure\";\n    systemStatus = \"power_emergency\";\n\n    if (voltage < 190) {\n        node.error(`АВАРИЯ ПИТАНИЯ: низкое напряжение ${voltage}В!`);\n    } else if (resistance > 100) {\n        node.error(`АВАРИЯ ПИТАНИЯ: обрыв цепи!`);\n    } else if (resistance < 1.0) {\n        node.error(`АВАРИЯ ПИТАНИЯ: короткое замыкание!`);\n    }\n} else if (currentLevel < criticalLevel) {\n    bulbColor = \"#ff0000\";\n    bulbStatus = \"critical\";\n    systemStatus = \"water_emergency\";\n    if (!flow.get(\"lastCriticalWarning\") || Date.now() - flow.get(\"lastCriticalWarning\") > 30000) {\n        node.error(`КРИТИЧЕСКИЙ УРОВЕНЬ ВОДЫ: ${currentLevel.toFixed(1)} мл!`);\n        flow.set(\"lastCriticalWarning\", Date.now());\n    }\n} else if (currentLevel < maxLevel * 0.3) {\n    bulbColor = \"#ffff00\";\n    bulbStatus = \"low\";\n    systemStatus = \"low_water\";\n}\n\nflow.set(\"bulbColor\", bulbColor);\nflow.set(\"bulbStatus\", bulbStatus);\nflow.set(\"systemStatus\", systemStatus);\n\nmsg.payload = {\n    waterLevel: Math.round(currentLevel),\n    voltage: parseFloat(voltage.toFixed(1)),\n    resistance: parseFloat(resistance.toFixed(1)),\n    systemStatus: systemStatus,\n    powerEmergency: powerEmergency,\n    operationMode: flow.get(\"operationMode\") || \"smart\",\n    timestamp: new Date().toISOString()\n};\n\n// В конце функции добавьте:\n// Отправка данных для аналитики\nconst analyticsMsg = {\n    topic: \"drinkingBowl/analytics/power\",\n    payload: {\n        timestamp: new Date().toISOString(),\n        waterLevel: Math.round(currentLevel),\n        voltage: parseFloat(voltage.toFixed(1)),\n        resistance: parseFloat(resistance.toFixed(1)),\n        systemStatus: systemStatus,\n        operationMode: flow.get(\"operationMode\") || \"smart\"\n    }\n};\n\n// Возвращаем все сообщения\nreturn [msg, null, null, analyticsMsg];",
+        "outputs": 4,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 520,
+        "y": 200,
+        "wires": [
+            [
+                "4f4c50052e7038d4",
+                "2f72bdbfe56a650f",
+                "39ac2d67db728692",
+                "water-data-mqtt-out",
+                "c3a8e9d9ab06417d"
+            ],
+            [],
+            [],
+            [
+                "power-analytics"
+            ]
+        ]
+    },
+    {
+        "id": "40b2108162d49721",
+        "type": "function",
+        "z": "b0f3713effb22feb",
+        "name": "Установка режима",
+        "func": "const newMode = msg.payload.toString().toLowerCase();\nconst validModes = [\"schedule\", \"smart\"];\n\nif (validModes.includes(newMode)) {\n    const oldMode = flow.get(\"operationMode\") || \"smart\";\n    flow.set(\"operationMode\", newMode);\n    \n    node.warn(`Режим работы изменён: ${oldMode} -> ${newMode}`);\n    \n    msg.topic = \"catfeeder/mode/status\"\n    msg.payload = {\n        mode: newMode,\n        status: \"success\"\n    };\n    return msg;\n} else {\n    node.warn(`Попытка установки неверного режима: ${newMode}`);\n    msg.payload = {\n        error: \"Invalid mode\",\n        status: \"error\"\n    };\n    return msg;\n}",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 560,
+        "wires": [
+            [
+                "cae2f3ae92d1f6f0"
+            ]
+        ]
+    },
+    {
+        "id": "39ac2d67db728692",
+        "type": "function",
+        "z": "b0f3713effb22feb",
+        "name": "Проверка умного наполнения",
+        "func": "// Не работаем при авариях питания\nconst powerEmergency = flow.get(\"voltage\") < 190 || flow.get(\"resistance\") > 100 || flow.get(\"resistance\") < 1.0;\nif (powerEmergency) {\n    return null;\n}\n\nif (flow.get(\"operationMode\") !== \"smart\") {\n    return null;\n}\n\nconst currentLevel = msg.payload.waterLevel;\nconst fillThreshold = 300; // Начинаем наполнение при 300 мл\n\nif (currentLevel <= fillThreshold) {\n    const maxLevel = 1000;\n    const targetLevel = maxLevel * 0.8; // Наполняем до 80%\n    const fillVolume = Math.min(maxLevel - currentLevel, targetLevel - currentLevel);\n    \n    if (fillVolume > 50) { // Минимальный объем наполнения 50 мл\n        node.warn(`АВТОМАТИЧЕСКОЕ НАПОЛНЕНИЕ: ${fillVolume.toFixed(1)} мл (было: ${currentLevel} мл)`);\n        \n        return {\n            topic: \"drinkingBowl/fill\",\n            payload: {\n                volume_ml: Math.round(fillVolume),\n                reason: \"auto_fill\",\n                timestamp: new Date().toISOString()\n            }\n        };\n    }\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 510,
+        "y": 100,
+        "wires": [
+            [
+                "ef27ec7b36efe545"
+            ]
+        ]
+    },
+    {
+        "id": "4f4c50052e7038d4",
+        "type": "function",
+        "z": "b0f3713effb22feb",
+        "name": "Форматирование для SQLite",
+        "func": "const INTERVAL = 15;\n\nif (!context.lastSaveTime) {\n    context.lastSaveTime = 0;\n}\n\nconst now = Date.now();\nif (now - context.lastSaveTime >= INTERVAL * 1000 || msg.payload.systemStatus !== \"normal\") {\n    context.lastSaveTime = now;\n    \n    msg.params = {\n        $timestamp: new Date().toISOString(),\n        $water_level: msg.payload.waterLevel,\n        $bulb_status: msg.payload.bulbStatus,\n        $system_status: msg.payload.systemStatus,\n        $voltage: flow.get(\"voltage\") || 220,\n        $resistance: flow.get(\"resistance\") || 48.4,\n        $operation_mode: flow.get(\"operationMode\") || \"smart\"\n    };\n    \n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 140,
+        "wires": [
+            [
+                "89543b45d7022e8a",
+                "7ccc17764434f803"
+            ]
+        ]
+    },
+    {
+        "id": "afb11a4dc8ce97c1",
+        "type": "inject",
+        "z": "b0f3713effb22feb",
+        "name": "Инициализация БД",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "CREATE TABLE IF NOT EXISTS water_history (id INTEGER PRIMARY KEY AUTOINCREMENT, timestamp TEXT NOT NULL, water_level REAL, bulb_status TEXT, system_status TEXT, voltage REAL, resistance REAL, operation_mode TEXT)",
+        "payload": "",
+        "payloadType": "date",
+        "x": 180,
+        "y": 620,
+        "wires": [
+            [
+                "3d53f591f41f2ecd"
+            ]
+        ]
+    },
+    {
+        "id": "89543b45d7022e8a",
+        "type": "sqlite",
+        "z": "b0f3713effb22feb",
+        "mydb": "water-db",
+        "sqlquery": "prepared",
+        "sql": "INSERT INTO water_history (timestamp, water_level, bulb_status, system_status, voltage, resistance, operation_mode) VALUES ($timestamp, $water_level, $bulb_status, $system_status, $voltage, $resistance, $operation_mode)",
+        "name": "Сохранить в БД",
+        "x": 1040,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "3d53f591f41f2ecd",
+        "type": "sqlite",
+        "z": "b0f3713effb22feb",
+        "mydb": "water-db",
+        "sqlquery": "msg.topic",
+        "sql": "",
+        "name": "Выполнить SQL",
+        "x": 450,
+        "y": 620,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2f72bdbfe56a650f",
+        "type": "function",
+        "z": "b0f3713effb22feb",
+        "name": "Обновить лампочку",
+        "func": "msg.topic = \"catfeeder/bulb/color\";\nmsg.payload = {\n    color: flow.get(\"bulbColor\") || \"#00ff00\",\n    status: flow.get(\"bulbStatus\") || \"normal\",\n    systemStatus: flow.get(\"systemStatus\") || \"normal\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 860,
+        "y": 220,
+        "wires": [
+            [
+                "7675a2bfaf03c144"
+            ]
+        ]
+    },
+    {
+        "id": "cae2f3ae92d1f6f0",
+        "type": "mqtt out",
+        "z": "b0f3713effb22feb",
+        "name": "Публикация статуса режима",
+        "topic": "catfeeder/mode/status",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "997d3a625bae3313",
+        "x": 710,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "7675a2bfaf03c144",
+        "type": "mqtt out",
+        "z": "b0f3713effb22feb",
+        "name": "Цвет лампочки",
+        "topic": "catfeeder/bulb/color",
+        "qos": "1",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "997d3a625bae3313",
+        "x": 1020,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "power-analytics",
+        "type": "function",
+        "z": "b0f3713effb22feb",
+        "name": "Расчет мощности и аналитики",
+        "func": "// Расчет потребляемой мощности\nconst voltage = flow.get('voltage') || 220;\nconst resistance = flow.get('resistance') || 48.4;\nconst powerWatts = (voltage * voltage) / resistance;\n\n// Подготовка данных для аналитики\nconst analyticsData = {\n    timestamp: new Date().toISOString(),\n    voltage: voltage,\n    resistance: resistance,\n    powerWatts: powerWatts,\n    waterLevel: flow.get('waterLevel') || 0,\n    systemStatus: flow.get('systemStatus') || 'normal',\n    operationMode: flow.get('operationMode') || 'smart'\n};\n\n// Отправка данных для визуализации\nmsg.payload = analyticsData;\nmsg.topic = \"drinkingBowl/analytics/power\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 460,
+        "wires": [
+            [
+                "analytics-mqtt-out",
+                "debug-analytics"
+            ]
+        ]
+    },
+    {
+        "id": "analytics-mqtt-out",
+        "type": "mqtt out",
+        "z": "b0f3713effb22feb",
+        "name": "Аналитика в MQTT",
+        "topic": "drinkingBowl/analytics/power",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "997d3a625bae3313",
+        "x": 1100,
+        "y": 520,
+        "wires": []
+    },
+    {
+        "id": "ee258a449a4c3cbb",
+        "type": "inject",
+        "z": "b0f3713effb22feb",
+        "name": "Наполнение по расписанию (тест)",
+        "props": [],
+        "repeat": "60",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "drinkingBowl/fill",
+        "payload": "{\"volume_ml\":1000}",
+        "payloadType": "json",
+        "x": 230,
+        "y": 360,
+        "wires": [
+            [
+                "ef27ec7b36efe545"
+            ]
+        ]
+    },
+    {
+        "id": "websocket-out",
+        "type": "websocket out",
+        "z": "b0f3713effb22feb",
+        "name": "WebSocket клиентам",
+        "server": "websocket-server",
+        "client": "",
+        "x": 880,
+        "y": 640,
+        "wires": []
+    },
+    {
+        "id": "28bd479970769621",
+        "type": "debug",
+        "z": "b0f3713effb22feb",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 260,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "water-data-mqtt-out",
+        "type": "mqtt out",
+        "z": "b0f3713effb22feb",
+        "name": "Данные воды в MQTT",
+        "topic": "water_data",
+        "qos": "1",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "997d3a625bae3313",
+        "x": 820,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "7ccc17764434f803",
+        "type": "debug",
+        "z": "b0f3713effb22feb",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1200,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "2d48535f243668d8",
+        "type": "ui_gauge",
+        "z": "b0f3713effb22feb",
+        "name": "Уровень воды",
+        "group": "dashboard-group",
+        "order": 1,
+        "width": "6",
+        "height": "5",
+        "gtype": "gage",
+        "title": "Уровень воды",
+        "label": "мл",
+        "format": "{{value}} мл",
+        "min": 0,
+        "max": 1000,
+        "colors": [
+            "#00ff00",
+            "#ffff00",
+            "#ff0000"
+        ],
+        "seg1": 300,
+        "seg2": 100,
+        "diff": false,
+        "className": "water-gauge",
+        "x": 1080,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "d69591350b0f027c",
+        "type": "ui_text",
+        "z": "b0f3713effb22feb",
+        "group": "dashboard-group",
+        "order": 2,
+        "width": "6",
+        "height": "5",
+        "name": "Статус системы",
+        "label": "Информация о системе",
+        "format": "<div style='padding: 10px; line-height: 1.6;'><b>Уровень:</b> {{msg.payload.level}} мл<br><b>Статус:</b> {{msg.payload.status}}<br><b>Напряжение:</b> {{msg.payload.voltage}} В<br><b>Сопротивление:</b> {{msg.payload.resistance}} Ом<br><b>Режим:</b> {{msg.payload.mode}}<br><b>Обновлено:</b> {{msg.payload.lastUpdate}}</div>",
+        "layout": "col-center",
+        "className": "status",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 1080,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "4b30b08fa8b2dcf3",
+        "type": "ui_text",
+        "z": "b0f3713effb22feb",
+        "group": "dashboard-group",
+        "order": 3,
+        "width": "12",
+        "height": "2",
+        "name": "Статус питания",
+        "label": "Состояние питания",
+        "format": "<div style='padding: 8px; text-align: center; font-weight: bold;'>{{#msg.payload.powerEmergency}}<span style='color:red; font-size: 16px;'>⚡ АВАРИЯ ПИТАНИЯ!</span>{{/msg.payload.powerEmergency}}{{^msg.payload.powerEmergency}}<span style='color:green; font-size: 14px;'>✅ Питание в норме</span>{{/msg.payload.powerEmergency}}<br><span style='font-size: 12px;'>Напряжение: {{msg.payload.voltage}}В | Сопротивление: {{msg.payload.resistance}}Ом</span></div>",
+        "layout": "row-center",
+        "className": "power",
+        "style": false,
+        "font": "",
+        "fontSize": "",
+        "color": "#000000",
+        "x": 1080,
+        "y": 400,
+        "wires": []
+    },
+    {
+        "id": "custom-css",
+        "type": "ui_template",
+        "z": "b0f3713effb22feb",
+        "group": "dashboard-group",
+        "name": "Кастомные стили",
+        "order": 0,
+        "width": "0",
+        "height": "0",
+        "format": "<style>.water-gauge .ui-gauge-value { font-size: 20px !important; font-weight: bold; }.system-status { background: #f8f9fa; border-radius: 8px; margin: 5px; }.power-status { background: #fff3cd; border-radius: 8px; margin: 5px; border: 1px solid #ffeaa7; }.ui-group { padding: 10px; }.ui-card { margin: 5px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }</style>",
+        "storeOutMessages": true,
+        "fwdInMessages": true,
+        "templateScope": "local",
+        "x": 670,
+        "y": 680,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c3a8e9d9ab06417d",
+        "type": "function",
+        "z": "b0f3713effb22feb",
+        "name": "Обновить дашборд",
+        "func": "const currentLevel = msg.payload.waterLevel || 0;\nconst systemStatus = msg.payload.systemStatus || \"normal\";\nconst voltage = msg.payload.voltage || 220;\nconst resistance = msg.payload.resistance || 48.4;\nconst operationMode = msg.payload.operationMode || \"smart\";\n\n// Для gauge (уровень воды)\nconst gaugeMsg = {\n    payload: currentLevel,\n    topic: \"water_level\"\n};\n\n// Для текстового статуса\nconst statusMsg = {\n    payload: {\n        level: currentLevel.toFixed(1),\n        status: systemStatus,\n        voltage: voltage.toFixed(1),\n        resistance: resistance.toFixed(1),\n        mode: operationMode,\n        lastUpdate: new Date().toLocaleTimeString()\n    },\n    topic: \"status\"\n};\n\n// Для показателей питания\nconst powerMsg = {\n    payload: {\n        voltage: voltage,\n        resistance: resistance,\n        powerEmergency: msg.payload.powerEmergency || false\n    },\n    topic: \"power\"\n};\n\nreturn [gaugeMsg, statusMsg, powerMsg];",
+        "outputs": 3,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 820,
+        "y": 320,
+        "wires": [
+            [
+                "2d48535f243668d8"
+            ],
+            [
+                "d69591350b0f027c",
+                "debug-dashboard"
+            ],
+            [
+                "4b30b08fa8b2dcf3"
+            ]
+        ]
+    },
+    {
+        "id": "debug-dashboard",
+        "type": "debug",
+        "z": "b0f3713effb22feb",
+        "name": "Данные дашборда",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1110,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "analytics-timer",
+        "type": "inject",
+        "z": "b0f3713effb22feb",
+        "name": "Таймер аналитики",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "30",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "analytics_timer",
+        "payload": "{}",
+        "payloadType": "json",
+        "x": 400,
+        "y": 700,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "debug-analytics",
+        "type": "debug",
+        "z": "b0f3713effb22feb",
+        "name": "Аналитика в MQTT",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 580,
+        "wires": []
+    }
+]
